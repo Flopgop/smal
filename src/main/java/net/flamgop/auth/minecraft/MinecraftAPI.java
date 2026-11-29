@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.util.Locale;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
 
 public final class MinecraftAPI {
 
@@ -44,7 +45,7 @@ public final class MinecraftAPI {
                             case SLIM -> MinecraftProfile.SkinVariant.SLIM;
                             case CLASSIC -> MinecraftProfile.SkinVariant.CLASSIC;
                         }
-                )).toList(),
+                )).collect(Collectors.toList()),
                 dto.capes().stream().map(cape -> new MinecraftProfile.Cape(
                         UUID.fromString(cape.uuid()),
                         switch (cape.state()) {
@@ -53,7 +54,7 @@ public final class MinecraftAPI {
                         },
                         cape.url(),
                         cape.alias()
-                )).toList()
+                )).collect(Collectors.toList())
         ));
     }
 
