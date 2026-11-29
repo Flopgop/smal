@@ -1,6 +1,5 @@
 package net.flamgop.auth.minecraft;
 
-import java.util.HexFormat;
 import java.util.UUID;
 
 final class ParsingHelper {
@@ -11,8 +10,8 @@ final class ParsingHelper {
             throw new IllegalArgumentException("Invalid UUID length");
         }
 
-        long msb = HexFormat.fromHexDigitsToLong(str, 0, 16);
-        long lsb = HexFormat.fromHexDigitsToLong(str, 16, 32);
+        long msb = Long.parseUnsignedLong(str, 0, 16, 16);
+        long lsb = Long.parseUnsignedLong(str, 16, 32, 16);
 
         return new UUID(msb, lsb);
     }
